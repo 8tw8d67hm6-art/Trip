@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokyo Together</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tokyo Together">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#E5355B">
+<meta name="description" content="Countdown and itinerary for the Tokyo days, 4–10 Feb 2027.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --red:#E5355B;--pink:#E0457B;--orange:#F2742B;--sun:#FFC145;
+  --blue:#1E7FD8;--teal:#0F9F8F;--purple:#7C4DE8;--home:#5B5FE0;
+  --paper:#FFF5F0;--card:#fff;--ink:#1a1a1a;--muted:#555;--line:#eadfd8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+.hero-photo{width:100%;height:240px;object-fit:cover;object-position:center 40%;background:var(--orange)}
+.banner{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:clamp(28px,7vw,44px);font-weight:800;line-height:1.1}
+.meta{margin:6px 0 0;font-size:14px;color:var(--muted);font-weight:600}
+h2.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:28px 0 12px;font-size:22px;font-weight:700}
+h2.bar:before{content:"";width:6px;height:26px;border-radius:3px;background:var(--h);flex-shrink:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+.cd{display:flex;flex-wrap:wrap;gap:10px}
+.cd .b{flex:1 1 70px;min-width:70px;text-align:center;padding:16px 4px;border-radius:18px;color:#fff}
+.cd .b span{display:block;font-size:clamp(32px,9vw,52px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.cd .b small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.action{border-radius:18px;padding:16px 14px;color:#fff;min-width:0}
+.action .em{font-size:22px;line-height:1.2}
+.action h3{margin:6px 0 4px;font-size:17px;font-weight:800}
+.action p{margin:0;font-size:14px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:12px;color:#fff;padding:14px 16px;background:var(--c)}
+.badge{background:rgba(255,255,255,.22);border-radius:14px;padding:8px 10px;text-align:center;min-width:58px}
+.badge .dow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.badge .num{font-size:clamp(26px,7vw,36px);font-weight:800;line-height:1}
+.head .em{font-size:22px;line-height:1.2}
+.head h3{margin:0;font-size:18px;font-weight:800}
+.head .when{font-size:13px;font-weight:600}
+.people{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.pill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:#fff}
+.items{padding:8px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.item{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:10px 12px}
+.item .t{font-size:13px;font-weight:700;color:var(--c)}
+.item .w{font-size:16px;font-weight:700}
+.item .d{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;border:1px solid var(--cc,var(--c))}
+.chip.solid{background:var(--cc);color:#fff}
+.chip.soft{background:color-mix(in srgb, var(--cc) 14%, #fff);color:var(--ink)}
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.stay{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:18px;padding:14px 16px;min-width:0}
+.stay h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.stay p{margin:0;font-size:14px;color:var(--muted)}
+.hotel{background:var(--purple);color:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px}
+.hotel .top{padding:12px 16px;font-weight:800;font-size:16px}
+.hotel .body{background:var(--card);color:var(--ink);padding:14px 16px;font-size:14px}
+.hotel .body p{margin:0;color:var(--muted)}
+footer{text-align:center;font-size:13px;color:#777;padding:8px 16px 36px;max-width:1100px;margin:0 auto}
+.sarah{background:var(--red)}.tom{background:var(--purple)}.elliot{background:var(--teal)}.richard{background:var(--orange)}
+</style>
+</head>
+<body>
+<img class="hero-photo" src="hero.jpg" width="1280" height="720" alt="A colourful Tokyo cityscape at sunset, with snow-capped Mount Fuji behind the skyline">
+<div class="banner">
+  <h1>Tokyo Together</h1>
+  <p class="meta">Thu 4 to Wed 10 Feb 2027 · Tokyo · Sarah, Tom and Elliot, and Richard on Sunday · times in Tokyo time</p>
+</div>
+<div class="wrap">
+  <h2 class="bar" style="--h:var(--red)">Countdown to Tom’s arrival</h2>
+  <div class="cd">
+    <div class="b" style="background:var(--red)"><span id="dd">00</span><small>days</small></div>
+    <div class="b" style="background:var(--orange)"><span id="hh">00</span><small>hours</small></div>
+    <div class="b" style="background:var(--blue)"><span id="mm">00</span><small>minutes</small></div>
+    <div class="b" style="background:var(--teal)"><span id="ss">00</span><small>seconds</small></div>
+  </div>
+  <p class="note" id="cdnote">Until check-in opens, Thursday 4 February, 15:00 Tokyo time. Tom arrives that evening; flight details to come. All times on this page are Tokyo time.</p>
+
+  <h2 class="bar" style="--h:var(--orange)">Key actions</h2>
+  <div class="actions">
+    <div class="action" style="background:var(--red)">
+      <div class="em">🎟️</div>
+      <h3>Collect the sumo tickets</h3>
+      <p>By 7 February at the latest. Tom can collect from 4 February. Codes are on the private page / in Skip.</p>
+    </div>
+    <div class="action" style="background:var(--purple)">
+      <div class="em">✈️</div>
+      <h3>Tom’s flight details to come</h3>
+      <p>He arrives in Tokyo on the evening of Thursday 4 February. We’ll add the flight once you have it.</p>
+    </div>
+    <div class="action" style="background:var(--pink)">
+      <div class="em">🔥</div>
+      <h3>Book the teppanyaki</h3>
+      <p>Provisional final-night dinner on Tuesday 9 February. A place has not been chosen or booked yet.</p>
+    </div>
+  </div>
+
+  <h2 class="bar" style="--h:var(--teal)">The days</h2>
+  <div class="days" id="days"></div>
+
+  <h2 class="bar" style="--h:var(--purple)">Where you’re staying</h2>
+  <div class="hotel">
+    <div class="top">Our hotel in Shiodome</div>
+    <div class="body"><p>Same hotel throughout. Tom has his own room until Saturday morning, then shares with Elliot from Saturday afternoon until Wednesday checkout.</p></div>
+  </div>
+  <div class="stays">
+    <div class="stay" style="--c:var(--purple)">
+      <h3>Tom, Thursday 4 to Saturday 6 February</h3>
+      <p>His own room, until 11:00 on Saturday.</p>
+      <div class="chips">
+        <span class="chip soft" style="--cc:var(--purple)">Check-in from 15:00 Thu 4 Feb</span>
+        <span class="chip soft" style="--cc:var(--purple)">Check-out by 11:00 Sat 6 Feb</span>
+        <span class="chip solid" style="--cc:var(--teal)">Then shares with Elliot from 15:00</span>
+      </div>
+    </div>
+    <div class="stay" style="--c:var(--orange)">
+      <h3>Saturday 6 to Wednesday 10 February</h3>
+      <p>Sarah in one room; Tom shares with Elliot.</p>
+      <div class="chips">
+        <span class="chip soft" style="--cc:var(--orange)">Check-in from 15:00 Sat 6 Feb</span>
+        <span class="chip soft" style="--cc:var(--orange)">Check-out by 11:00 Wed 10 Feb</span>
+        <span class="chip solid" style="--cc:var(--teal)">Tom and Elliot share from Saturday</span>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>Made for home-screen use. Times can change; ANA check-in times can change.</footer>
+<script>
+var TARGET = Date.parse("2027-02-04T06:00:00Z");
+function pad(n){return String(n).padStart(2,"0")}
+function tick(){
+  var diff = Math.max(0, TARGET - Date.now());
+  document.getElementById("dd").textContent = pad(Math.floor(diff/86400000));
+  document.getElementById("hh").textContent = pad(Math.floor(diff/3600000)%24);
+  document.getElementById("mm").textContent = pad(Math.floor(diff/60000)%60);
+  document.getElementById("ss").textContent = pad(Math.floor(diff/1000)%60);
+  if(diff===0){
+    document.getElementById("cdnote").textContent = "Tom’s Tokyo stay has begun. Check-in opened at 15:00 Tokyo time on Thursday 4 February.";
+  }
+}
+tick(); setInterval(tick, 1000);
+
+function people(names){
+  var map = {Sarah:"sarah",Tom:"tom",Elliot:"elliot",Richard:"richard"};
+  return '<div class="people">'+names.map(function(n){return '<span class="pill '+map[n]+'">'+n+'</span>'}).join("")+'</div>';
+}
+function chips(list){
+  if(!list||!list.length) return "";
+  return '<div class="chips">'+list.map(function(c){
+    var kind = c.solid ? "solid" : "soft";
+    return '<span class="chip '+kind+'" style="--cc:'+c.colour+'">'+c.label+'</span>';
+  }).join("")+'</div>';
+}
+function items(list, colour){
+  return '<div class="items">'+list.map(function(it){
+    return '<div class="item" style="--c:'+colour+'"><div class="t">'+it.when+'</div><div class="w">'+it.what+'</div>'
+      +(it.detail?'<div class="d">'+it.detail+'</div>':'')
+      +chips(it.chips)+'</div>';
+  }).join("")+'</div>';
+}
+
+var DAYS = [
+  {dow:"Thu",num:"4",heading:"Tom arrives",blurb:"Thursday, 4 February",emoji:"🛬",colour:"var(--purple)",people:["Tom"],items:[
+    {when:"15:00",what:"Tom can check in at our hotel in Shiodome",detail:"His own room, until 11:00 on Saturday.",chips:[{label:"Check-in from 15:00",colour:"var(--purple)"}]},
+    {when:"Evening",what:"Tom arrives in Tokyo",detail:"Flight details to come.",chips:[{label:"Flight details to come",colour:"var(--sun)",solid:true}]}
+  ]},
+  {dow:"Fri",num:"5",heading:"Tom’s day",blurb:"Friday, 5 February",emoji:"🗺️",colour:"var(--blue)",people:["Tom"],items:[
+    {when:"Day",what:"To be planned",detail:"Tom’s first full day in Tokyo. We’ll add plans here as you go.",chips:[{label:"To be planned",colour:"var(--blue)"}]}
+  ]},
+  {dow:"Sat",num:"6",heading:"Sarah and Elliot arrive",blurb:"Saturday, 6 February",emoji:"✈️",colour:"var(--orange)",people:["Sarah","Tom","Elliot"],items:[
+    {when:"06:30",what:"ANA check-in opens at New Chitose",detail:"Official counter hours 06:30 to 21:25. Mid-morning can be busy: ANA says baggage check-in may take 30–40 minutes and security about 30 minutes.",chips:[{label:"Check-in opens 06:30",colour:"var(--teal)",solid:true}]},
+    {when:"11:00",what:"Tom checks out of his own room",detail:"Same hotel in Shiodome, so he just changes rooms. Luggage can be held at the front desk until 15:00 check-in.",chips:[{label:"Luggage held until 15:00",colour:"var(--purple)"}]},
+    {when:"12:10",what:"Bag drop and airport check-in close for NH062",detail:"ANA domestic flights at New Chitose: bags and check-in no later than 20 minutes before departure.",chips:[{label:"Bag drop closes 12:10",colour:"var(--orange)",solid:true}]},
+    {when:"12:30",what:"Sarah and Elliot, NH062 Sapporo New Chitose to Tokyo Haneda",detail:"Arrive 14:10. Same flight. Then on to our hotel in Shiodome.",chips:[{label:"Arrive 14:10",colour:"var(--orange)"},{label:"Online check-in from 12:30 Fri 5 Feb",colour:"var(--blue)",solid:true}]},
+    {when:"15:00",what:"Check-in opens at our hotel in Shiodome",detail:"Tom shares a room with Elliot until checkout at 11:00 on Wednesday 10 February.",chips:[{label:"Hotel check-in from 15:00",colour:"var(--orange)",solid:true}]},
+    {when:"Afternoon",what:"To be planned with Tom",detail:"The rest of the day, once Sarah and Elliot have checked in.",chips:[{label:"To be planned",colour:"var(--orange)"}]}
+  ]},
+  {dow:"Sun",num:"7",heading:"Sumo",blurb:"Sunday, 7 February",emoji:"🤼",colour:"var(--red)",people:["Sarah","Tom","Elliot","Richard"],items:[
+    {when:"By today",what:"Last day to collect the paper tickets",detail:"Tom can collect from 4 February. Codes are on the private page / in Skip.",chips:[{label:"Codes on the private page / in Skip",colour:"var(--red)",solid:true},{label:"Last day",colour:"var(--sun)",solid:true}]},
+    {when:"11:00",what:"Sumo at Ryogoku Kokugikan",detail:"51st Japan Sumo Tournament. Doors 11:00, ends about 17:30.",chips:[{label:"Doors 11:00",colour:"var(--red)",solid:true}]},
+    {when:"Getting there",what:"JR Ryogoku, West exit",detail:"A taxi drop-off may be easier than using the station. The lift only goes from B2 to 1F.",chips:[{label:"JR Ryogoku West exit",colour:"var(--red)"},{label:"Lift B2 to 1F",colour:"var(--red)"}]},
+    {when:"17:30",what:"Tournament ends, about this time"}
+  ]},
+  {dow:"Mon",num:"8",heading:"To be planned",blurb:"Monday, 8 February",emoji:"🌸",colour:"var(--teal)",people:["Sarah","Tom","Elliot"],items:[
+    {when:"Day",what:"To be planned",detail:"We’ll add plans here as you go.",chips:[{label:"To be planned",colour:"var(--teal)"}]}
+  ]},
+  {dow:"Tue",num:"9",heading:"Final night",blurb:"Tuesday, 9 February",emoji:"🔥",colour:"var(--pink)",people:["Sarah","Tom","Elliot"],items:[
+    {when:"Evening",what:"Teppanyaki dinner, final night",detail:"Provisional — a place has not been chosen or booked yet.",chips:[{label:"Not booked yet",colour:"var(--sun)",solid:true}]},
+    {when:"21:45",what:"Online check-in opens for NH879",detail:"ANA website and app, from 24 hours before departure until 21:30 tomorrow (75 minutes before the flight).",chips:[{label:"Online check-in from 21:45 Tue 9 Feb",colour:"var(--blue)",solid:true}]}
+  ]},
+  {dow:"Wed",num:"10",heading:"Flight to Sydney",blurb:"Wednesday, 10 February",emoji:"🛫",colour:"var(--home)",people:["Sarah","Tom","Elliot"],items:[
+    {when:"11:00",what:"Check-out of our hotel in Shiodome"},
+    {when:"Day",what:"Time in Tokyo before the evening flight",detail:"To be planned. ANA international check-in at Haneda T2 has been open since 06:05 (self bag drop from 05:45, kiosks from 06:00).",chips:[{label:"Check-in opens 06:05",colour:"var(--teal)",solid:true},{label:"Self bag drop 05:45",colour:"var(--teal)"}]},
+    {when:"21:30",what:"Online check-in closes for NH879",detail:"75 minutes before departure, on the ANA website.",chips:[{label:"Online check-in closes 21:30",colour:"var(--blue)",solid:true}]},
+    {when:"21:45",what:"Bag drop and airport check-in close for NH879",detail:"ANA international flights: check-in and bags must be done 60 minutes before departure.",chips:[{label:"Bag drop closes 21:45",colour:"var(--orange)",solid:true}]},
+    {when:"22:15",what:"Be at the gate",detail:"ANA asks you to be at the boarding gate at least 30 minutes before departure. You may not be able to board after 22:35.",chips:[{label:"Be at the gate by 22:15",colour:"var(--red)",solid:true}]},
+    {when:"22:45",what:"NH879, Haneda T2 to Sydney T1",detail:"Sarah, Tom and Elliot, same flight. Overnight. Arrives 10:30 Thursday 11 February.",chips:[{label:"Arrive 10:30 Thu 11 Feb",colour:"var(--home)"}]}
+  ]}
+];
+
+document.getElementById("days").innerHTML = DAYS.map(function(day){
+  return '<article class="card"><div class="head" style="--c:'+day.colour+'"><div class="badge"><div class="dow">'+day.dow+'</div><div class="num">'+day.num+'</div></div><div><div class="em">'+day.emoji+'</div><h3>'+day.heading+'</h3><div class="when">'+day.blurb+'</div></div></div>'
+    +people(day.people)+items(day.items, day.colour)+'</article>';
+}).join("");
+</script>
+</body>
+</html>
