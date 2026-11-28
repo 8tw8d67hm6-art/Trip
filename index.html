@@ -31,8 +31,8 @@ footer{text-align:center;font-size:13px;color:#777;padding-bottom:30px}
 <div class="hero"><h1>Sarah's Japan &amp; Australia trip ✈️</h1><p id="sub">Countdown to take-off from London Heathrow · Thu 28 Jan 2027, 20:20</p>
 <div class="cd"><div class="b r"><span id="dd">0</span><small>Days</small></div><div class="b o"><span id="hh">0</span><small>Hours</small></div><div class="b bl"><span id="mm">0</span><small>Mins</small></div><div class="b t"><span id="ss">0</span><small>Secs</small></div></div></div>
 <section class="snow"><h2>❄️ Niseko snow watch</h2>
-<div class="sg"><div class="sb sum"><div class="lb">Summit 1,150 m</div><div class="dp" id="sd">–</div><div class="chip" id="st">–</div></div>
-<div class="sb bas"><div class="lb">Base 280 m</div><div class="dp" id="bd">–</div><div class="chip" id="bt">–</div></div></div>
+<div class="sg"><div class="sb sum"><div class="lb">Summit 1,150 m</div><div class="dp" id="sd">90<small> cm</small></div><div class="chip" id="st">–</div></div>
+<div class="sb bas"><div class="lb">Base 280 m</div><div class="dp" id="bd">20<small> cm</small></div><div class="chip" id="bt">–</div></div></div>
 <p class="wk" id="wk"></p>
 <div class="fc" id="fc"></div>
 <p class="cap" id="cap">Loading the latest snow data…</p></section>
@@ -67,8 +67,6 @@ function f(v){v=v||0;return v>0&&v<9.95?v.toFixed(1):String(Math.round(v))}
 function t7(a){return a.reduce(function(x,y){return x+(y||0)},0)}
 function chip(el,t){el.textContent=(t<0?'\u2212'+Math.abs(t).toFixed(1):t.toFixed(1))+'\u00b0C';el.className='chip'+(t<0?' cold':'')}
 Promise.all([g(1150),g(280)]).then(function(r){var s=r[0],b=r[1];
-document.getElementById('sd').innerHTML=Math.round(s.current.snow_depth*100)+'<small> cm</small>';
-document.getElementById('bd').innerHTML=Math.round(b.current.snow_depth*100)+'<small> cm</small>';
 chip(document.getElementById('st'),s.current.temperature_2m);chip(document.getElementById('bt'),b.current.temperature_2m);
 var h='',D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 s.daily.time.forEach(function(d,i){var dt=new Date(d+'T12:00:00');var w=(i==0?'Today':D[dt.getDay()])+' '+dt.getDate();
