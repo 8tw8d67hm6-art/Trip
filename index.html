@@ -1,185 +1,82 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Japan &amp; Australia</title>
-<meta name="robots" content="noindex">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Sarah's Japan &amp; Australia trip</title>
 <style>
-*{box-sizing:border-box}
-:root{--red:#E5355B;--pink:#E0457B;--orange:#F2742B;--sun:#FFC145;--blue:#1E7FD8;--teal:#0F9F8F;--snow:#3B8FD9;--purple:#7C4DE8;--home:#5B5FE0;--cold:#4B0082;--frost:#EFE6FF;--ink:#073B36;--text:#1d1d1f;--sec:#5c5c63;--ter:#8e8e96;--elev:#fff;--bd:#e3e0e0;--fill:#efecec}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fbf8f6;color:var(--text);-webkit-text-size-adjust:100%}
-.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 40px}
-.banner{border-radius:24px;padding:28px 22px;color:#fff;background:linear-gradient(120deg,#E5355B 0%,#F2742B 40%,#3B8FD9 72%,#0F9F8F 100%);box-shadow:0 10px 30px #E5355B40}
-.emo{font-size:28px;letter-spacing:4px}
-.banner h1{font-size:clamp(28px,7vw,44px);font-weight:800;line-height:1.1;margin:10px 0 6px}
-.banner .l2{font-size:16px;font-weight:600}.banner .l3{font-size:14px;margin-top:6px}
-.btn{display:inline-block;margin-top:16px;background:#fff;color:#E5355B;font-weight:800;font-size:16px;padding:12px 20px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-.btn small{display:block;font-size:11px;font-weight:600;color:#7a4a55}
-h2{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-size:22px;font-weight:700}
-h2 i{width:6px;height:26px;border-radius:3px;background:var(--c)}
-.units{display:flex;flex-wrap:wrap;gap:10px}
-.u{flex:1 1 70px;min-width:70px;text-align:center;padding:16px 4px;border-radius:18px;color:#fff;background:var(--c);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 33%,transparent)}
-.u b{display:block;font-size:clamp(32px,9vw,52px);line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
-.u span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.note{font-size:14px;color:var(--sec);margin-top:8px}.cap{font-size:13px;color:var(--sec);margin-top:8px}.cap a{color:var(--blue)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#fff8f2;color:#222}
+.hero{background:linear-gradient(135deg,#d7263d,#f46036,#1b75bb,#14a3a3);color:#fff;padding:40px 20px 32px;text-align:center}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,6vw,42px)}.hero p{margin:0;opacity:.95}
+.cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.b{min-width:76px;padding:14px 10px;border-radius:16px;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.5)}
+.b span{display:block;font-size:clamp(30px,8vw,46px);font-weight:800;line-height:1}.b small{text-transform:uppercase;font-size:12px;letter-spacing:1px}
+.r{background:#d7263d}.o{background:#f46036}.bl{background:#1b75bb}.t{background:#14a3a3}
+main{max-width:720px;margin:0 auto;padding:24px 16px 40px}h2{margin:8px 0 16px}
+.tl{border-left:4px solid #ddd;margin-left:10px;padding-left:18px}
+.i{position:relative;background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08);border-left:6px solid var(--c)}
+.i:before{content:"";position:absolute;left:-31px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid #fff8f2}
+.d{font-weight:700;color:var(--c);font-size:14px}.h{font-weight:700;margin:4px 0}.n{font-size:14px;color:#555}
+.lon{--c:#6a4c93}.dxb{--c:#c9a227}.tyo{--c:#d7263d}.hok{--c:#5fa8d3}.syd{--c:#f46036}.sin{--c:#14a3a3}
+footer{text-align:center;font-size:13px;color:#777;padding-bottom:30px}
+.snow{max-width:720px;margin:0 auto;padding:22px 16px 0}.snow h2{margin:0 0 12px}
 .sg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sb{display:grid;grid-template-rows:28px 20px clamp(40px,10vw,54px) 18px 30px;align-items:center;justify-items:center;color:#fff;border-radius:18px;padding:14px 8px;text-align:center;min-width:0;background:var(--c)}
-.sb .ic{font-size:22px;line-height:28px}.sb .lb{font-size:clamp(10px,3vw,13px);font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:20px;white-space:nowrap}
-.sb .dp{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1}.sb .sd{font-size:12px;font-weight:600;line-height:18px}
-.chip{font-size:13px;font-weight:700;line-height:20px;border-radius:999px;padding:2px 10px;background:#fff;color:var(--ink)}.chip.cold{background:var(--frost);color:var(--cold)}
-.card{background:var(--elev);border:1px solid var(--bd);border-radius:18px;padding:16px}
-.fh{font-weight:700;font-size:15px;margin-bottom:10px}
-.fc{display:flex;flex-wrap:wrap;gap:6px}
-.fc>div{flex:1 1 70px;text-align:center;border-radius:12px;padding:8px 4px;background:var(--fill);border:1px solid var(--bd)}
-.fc>div.on{background:#3B8FD922;border-color:var(--snow)}
-.fc .dy{font-size:12px;font-weight:700;color:var(--sec)}.fc .s{font-size:18px;font-weight:800;color:var(--ter)}.fc .on .s{color:var(--blue)}.fc .bs{font-size:11px;color:var(--ter)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pill{background:var(--c);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
-.legs{display:flex;flex-direction:column;gap:8px}
-.leg{display:flex;gap:12px;background:var(--elev);border:1px solid var(--bd);border-left:6px solid var(--c);border-radius:14px;padding:12px 14px}
-.leg .ic{font-size:24px;line-height:28px}.leg .bd{flex:1;min-width:0}
-.leg .w{font-size:13px;font-weight:700;color:var(--c)}.leg .t{font-size:16px;font-weight:700}.leg .dt{font-size:14px;color:var(--sec)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:8px}
-.kd{display:flex;flex-direction:column;gap:10px}.kd div.r{display:flex;gap:12px;align-items:center}
-.kd .dtb{background:var(--c);color:#fff;border-radius:12px;padding:8px 10px;font-weight:800;font-size:14px;min-width:62px;text-align:center}
-.kd .tt{font-weight:700;font-size:15px}.kd .ss{font-size:13px;color:var(--sec)}
-.bag{display:flex;flex-direction:column;gap:10px}.bag p{margin:2px 0 0;font-size:14px}.bag .tip{background:#0F9F8F22;border:1px solid var(--teal);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
-.pk{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}
-.bar{height:16px;border-radius:999px;background:var(--fill);overflow:hidden}.bar div{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#E5355B,#F2742B,#FFC145,#0F9F8F,#1E7FD8);transition:width .4s}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
-.cat{background:var(--elev);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
-.ch{background:var(--c);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ch b{font-size:16px;font-weight:800}.ch span{border:1px solid #fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
-.items{padding:10px 14px 14px;display:flex;flex-direction:column;gap:4px}
-.it{display:flex;align-items:center;gap:10px;min-height:36px}
-.it input{accent-color:var(--c);width:20px;height:20px;flex-shrink:0}
-.it label{flex:1;font-size:15px;cursor:pointer}.it.done label{color:var(--ter);text-decoration:line-through}
-.it button{border:none;background:transparent;color:var(--ter);cursor:pointer;font-size:20px;padding:4px 8px}
-.add{display:flex;gap:8px;margin-top:8px}.add input{flex:1;min-width:0;font-size:16px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px}
-.add button,.reset{background:var(--c,#444);color:#fff;border:none;border-radius:10px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer}
-.reset{background:#555;margin-top:16px}
-footer{text-align:center;font-size:13px;color:var(--ter);margin-top:24px}
-</style></head><body><div class="wrap">
-<div class="banner">
-<div class="emo">🗼 ❄️ 🏔️ 🌸 🦘 🌊</div>
-<h1>Japan &amp; Australia</h1>
-<div class="l2">Tokyo · Hokkaido snow · Sydney sunshine</div>
-<div class="l3">28 Jan – 27 Feb 2027 · ticks and added items are saved on this device</div>
-<a class="btn" href="https://cursor.com/canvas/store-6918c575-1703-4b82-97bf-52e6d973b21d/3e02e77e-b028-4b88-bc32-c9ff45924e16">🔑 Booking details<small>Opens Sarah's private page · needs her sign-in</small></a>
-</div>
-
-<h2 style="--c:#E5355B"><i></i>Countdown to take-off</h2>
-<div class="units"><div class="u" style="--c:#E5355B"><b id="dd">00</b><span>days</span></div><div class="u" style="--c:#F2742B"><b id="hh">00</b><span>hours</span></div><div class="u" style="--c:#1E7FD8"><b id="mm">00</b><span>minutes</span></div><div class="u" style="--c:#0F9F8F"><b id="ss">00</b><span>seconds</span></div></div>
-<div class="note" id="sub">Emirates EK004 from Heathrow, 20:20 Thu 28 Jan 2027 (UK time)</div>
-
-<h2 style="--c:#3B8FD9"><i></i>Niseko snow watch</h2>
-<div class="sg">
-<div class="sb" style="--c:#1E7FD8"><div class="ic">🏔️</div><div class="lb">Summit · 1,150 m</div><div class="dp">90 cm</div><div class="sd">snow depth</div><div class="chip" id="st">–</div></div>
-<div class="sb" style="--c:#0F9F8F"><div class="ic">🏠</div><div class="lb">Base · 280 m</div><div class="dp">20 cm</div><div class="sd">snow depth</div><div class="chip" id="bt">–</div></div>
-</div>
-<div class="cap">Official depths from Niseko Tokyu Grand Hirafu, as of 07:41 Sat 28 Nov, Japan time (22:41 Fri 27 Nov, London time). 24-hour snowfall 0 cm, wet snow. Source: <a href="https://en.grand-hirafu.jp/snow/status/">en.grand-hirafu.jp/snow/status</a>. Temperatures are model estimates from open-meteo.com.</div>
-<div class="card" style="margin-top:10px"><div class="fh">❄️ New snow forecast, next 7 days (cm)</div><div class="fc" id="fc"></div><div class="cap" id="cap">Loading the snow forecast…</div></div>
-
-<h2 style="--c:#F2742B"><i></i>Itinerary</h2>
-<div class="pills" id="pills"></div>
-<div class="legs" id="legs"></div>
-<div class="note">Singapore Airlines booked via Booking.com.</div>
-
-<div class="two">
-<div><h2 style="--c:#7C4DE8"><i></i>Key dates</h2><div class="card kd" id="kd"></div></div>
-<div><h2 style="--c:#0F9F8F"><i></i>Baggage</h2><div class="card bag">
-<div><b style="color:#E5355B">✈️ Emirates</b><p>35 kg checked in total, no bag over 32 kg, plus 10 kg carry-on (55×38×22 cm)</p></div>
-<div><b style="color:#1E7FD8">✈️ ANA Sapporo flights</b><p>20 kg checked; excess about ¥2,500 each way</p></div>
-<div class="tip">Pack to 20 kg so the Hokkaido flights cost nothing extra.</div></div></div>
-</div>
-
-<h2 style="--c:#E0457B"><i></i>Packing checklist</h2>
-<div class="pk"><span id="pn">0 of 0 packed</span><span id="pp">0%</span></div>
-<div class="bar"><div id="pb"></div></div>
-<div class="cats" id="cats"></div>
-<button class="reset" id="reset">Reset to starter list</button>
-<footer>Have a wonderful trip! 🌏</footer>
-</div>
+.sb{border-radius:16px;padding:14px 12px;color:#fff;display:grid;grid-template-rows:auto auto auto;gap:6px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.sum{background:#1b75bb}.bas{background:#14a3a3}
+.sb .lb{font-weight:700;font-size:15px}.sb .dp{font-size:clamp(30px,9vw,44px);font-weight:800;line-height:1}.sb .dp small{font-size:15px;font-weight:600}
+.chip{justify-self:center;padding:4px 14px;border-radius:999px;font-weight:700;font-size:15px;background:#fff;color:#0b5c5c}
+.chip.cold{background:#e6dcf5;color:#4B0082}
+.fc{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;background:#fff;border-radius:14px;padding:10px 6px;box-shadow:0 2px 8px rgba(0,0,0,.08);text-align:center}
+.fc .dy{font-size:12px;font-weight:700;color:#555}.fc .s{font-size:16px;font-weight:800;color:#1b75bb}.fc .bs{font-size:11px;color:#14a3a3}
+.wk{font-size:15px;font-weight:700;color:#1b75bb;margin:12px 2px 0;text-align:center}
+.cap{font-size:12px;color:#777;margin:8px 2px 0}
+</style></head><body>
+<div class="hero"><h1>Sarah's Japan &amp; Australia trip ✈️</h1><p id="sub">Countdown to take-off from London Heathrow · Thu 28 Jan 2027, 20:20</p>
+<div class="cd"><div class="b r"><span id="dd">0</span><small>Days</small></div><div class="b o"><span id="hh">0</span><small>Hours</small></div><div class="b bl"><span id="mm">0</span><small>Mins</small></div><div class="b t"><span id="ss">0</span><small>Secs</small></div></div></div>
+<section class="snow"><h2>❄️ Niseko snow watch</h2>
+<div class="sg"><div class="sb sum"><div class="lb">Summit 1,150 m</div><div class="dp" id="sd">–</div><div class="chip" id="st">–</div></div>
+<div class="sb bas"><div class="lb">Base 280 m</div><div class="dp" id="bd">–</div><div class="chip" id="bt">–</div></div></div>
+<p class="wk" id="wk"></p>
+<div class="fc" id="fc"></div>
+<p class="cap" id="cap">Loading the latest snow data…</p></section>
+<main><h2>Itinerary</h2><p class="n">All times are local.</p><div class="tl">
+<div class="i lon"><div class="d">Thu 28 Jan</div><div class="h">London Heathrow → Dubai</div><div class="n">Emirates EK004 · departs 20:20</div></div>
+<div class="i dxb"><div class="d">Fri 29 Jan</div><div class="h">Dubai → Tokyo Haneda</div><div class="n">Emirates EK312 · 08:20 → 22:30</div></div>
+<div class="i tyo"><div class="d">Night of Fri 29 Jan</div><div class="h">Tokyo</div></div>
+<div class="i hok"><div class="d">Sat 30 Jan</div><div class="h">Tokyo Haneda → Sapporo New Chitose</div><div class="n">ANA NH051 · 07:00 → 08:30 · same flight as Elliot &amp; Tom 🎉</div></div>
+<div class="i hok"><div class="d">Sat 30 Jan – Sat 6 Feb</div><div class="h">Hokkaido / Sapporo ❄️</div></div>
+<div class="i tyo"><div class="d">Sat 6 Feb</div><div class="h">Sapporo New Chitose → Tokyo Haneda</div><div class="n">ANA NH062 · 12:30 → 14:10</div></div>
+<div class="i tyo"><div class="d">Sat 6 – Wed 10 Feb</div><div class="h">Tokyo 🗼</div></div>
+<div class="i syd"><div class="d">Wed 10 Feb</div><div class="h">Tokyo Haneda → Sydney</div><div class="n">ANA NH879 · 22:45 → 10:30 (Thu 11 Feb)</div></div>
+<div class="i syd"><div class="d">Thu 11 – Fri 26 Feb</div><div class="h">Sydney ☀️</div></div>
+<div class="i sin"><div class="d">Fri 26 Feb</div><div class="h">Sydney → Singapore</div><div class="n">Singapore Airlines SQ222 · 15:50 → 21:00</div></div>
+<div class="i lon"><div class="d">Fri 26 – Sat 27 Feb</div><div class="h">Singapore → London Gatwick</div><div class="n">Singapore Airlines SQ312 · 23:55 → 06:25 (Sat 27 Feb)</div></div>
+</div></main><footer>Have a wonderful trip! 🌏</footer>
 <script>
-var C={red:"#E5355B",pink:"#E0457B",orange:"#F2742B",blue:"#1E7FD8",teal:"#0F9F8F",snow:"#3B8FD9",purple:"#7C4DE8",home:"#5B5FE0"};
-function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-
-// Countdown: 20:20 GMT Thu 28 Jan 2027
+// 20:20 GMT (UTC+0 in January) = 20:20 UTC
 var T=Date.UTC(2027,0,28,20,20,0);
-function p2(n){return String(n).padStart(2,"0")}
-function tick(){var s=Math.max(0,Math.floor((T-Date.now())/1000));
-document.getElementById("dd").textContent=p2(Math.floor(s/86400));document.getElementById("hh").textContent=p2(Math.floor(s%86400/3600));
-document.getElementById("mm").textContent=p2(Math.floor(s%3600/60));document.getElementById("ss").textContent=p2(s%60);
-if(s===0)document.getElementById("sub").textContent="The adventure has begun! ✈️"}
-tick();setInterval(tick,1000);
+function u(){var s=Math.max(0,Math.floor((T-Date.now())/1000));
+document.getElementById('dd').textContent=Math.floor(s/86400);
+document.getElementById('hh').textContent=Math.floor(s%86400/3600);
+document.getElementById('mm').textContent=Math.floor(s%3600/60);
+document.getElementById('ss').textContent=s%60;
+if(s===0)document.getElementById('sub').textContent="Sarah's adventure has begun! ✈️";}
+u();setInterval(u,1000);
 
-// Itinerary
-var PLACES={"London":{c:C.home,i:"✈️",l:"Long-haul & home"},"Tokyo":{c:C.red,i:"🗼",l:"Tokyo"},"Hokkaido":{c:C.snow,i:"❄️",l:"Hokkaido"},"Sydney":{c:C.orange,i:"🌊",l:"Sydney"}};
-var LEGS=[
-["London","Thu 28 Jan 20:20","EK004 Heathrow → Dubai","Arrive 07:20"],
-["London","Fri 29 Jan 08:20","EK312 Dubai → Haneda","Arrive 22:30"],
-["Tokyo","Fri 29 Jan","Haneda Excel Hotel Tokyu","One night at the airport"],
-["Hokkaido","Sat 30 Jan 07:00","NH051 Haneda T2 → Chitose","Arrive 08:30"],
-["Hokkaido","30 Jan – 6 Feb","Sapporo & Hokkaido","Skiing · Niseko -10 to -15°C up top"],
-["Tokyo","Thu 4 – Sat 6 Feb","Villa Fontaine Grand Tokyo Shiodome","Tom, 2 nights · Superior Twin · arrives two days ahead"],
-["Tokyo","Sat 6 Feb 12:30","NH062 Chitose → Haneda","Arrive 14:10"],
-["Tokyo","6 – 10 Feb","Villa Fontaine Grand Tokyo Shiodome","4 nights"],
-["Tokyo","Sun 7 Feb 11:00","Sumo at Ryogoku Kokugikan","51st Japan Sumo Tournament · doors 11:00, ends about 17:30 · 4 × Chair C, 2nd floor front · JR Ryogoku West exit · taxi drop-off for Tom's ankle; the lift only goes B2 to 1F · collect paper tickets at FamilyMart (details on the booking page)"],
-["Sydney","Wed 10 Feb 22:45","NH879 Haneda T2 → Sydney T1","Arrive 10:30 Thu 11 Feb"],
-["Sydney","11 – 26 Feb","Sydney","Sun, sea and two weeks of summer"],
-["London","Fri 26 Feb 15:50","SQ222 Sydney → Singapore","Arrive 21:00"],
-["London","Fri 26 Feb 23:55","SQ312 Singapore → Gatwick","Arrive 06:25 Sat 27 Feb"]];
-Object.keys(PLACES).forEach(function(k){var p=el("span","pill",PLACES[k].i+" "+PLACES[k].l);p.style.setProperty("--c",PLACES[k].c);document.getElementById("pills").appendChild(p)});
-LEGS.forEach(function(l){var p=PLACES[l[0]],d=el("div","leg");d.style.setProperty("--c",p.c);
-d.appendChild(el("div","ic",p.i));var b=el("div","bd");b.appendChild(el("div","w",l[1]));b.appendChild(el("div","t",l[2]));b.appendChild(el("div","dt",l[3]));d.appendChild(b);document.getElementById("legs").appendChild(d)});
-
-// Key dates
-[["24 Jan","Haneda Excel free cancellation ends","Around this date",C.pink],["27 Jan","Tom's Villa Fontaine free cancellation ends","23:59 Tokyo time",C.purple],["28 Jan","Depart Heathrow","EK004 at 20:20",C.red],["29 Jan","Sarah's Villa Fontaine free cancellation ends","23:59 Tokyo time",C.purple],["4–7 Feb","Collect sumo tickets at any FamilyMart","By 7 Feb at the latest · Tom can collect from 4 Feb",C.orange]].forEach(function(r){
-var d=el("div","r"),b=el("div","dtb",r[0]);b.style.setProperty("--c",r[3]);var w=el("div");w.appendChild(el("div","tt",r[1]));w.appendChild(el("div","ss",r[2]));d.appendChild(b);d.appendChild(w);document.getElementById("kd").appendChild(d)});
-
-// Packing (localStorage)
-var KEY="sarah-trip-packing-public-v1";
-function mk(n,a){return{name:n,items:a.map(function(t,i){return{id:n+i,text:t,done:false}})}}
-function starter(){return[
-mk("Documents & money",["Passport (6+ months validity)","Australian ETA approved","Flight & hotel confirmations (printed + phone)","Travel insurance details","Amex + backup card","Some yen and Australian dollars","Driving licence","Priority Pass card"]),
-mk("Ski & cold-weather layers",["Ski jacket","Ski pants","Merino base layers (top + bottom)","Mid-layer fleece","Ski socks x3","Gloves + liner gloves","Neck gaiter","Beanie","Goggles","Warm boots with grip","Hand warmers"]),
-mk("Warm-weather Sydney clothes",["Swimsuit","Sunglasses","Sun hat","Sandals","Light dresses / shorts","Light cardigan for evenings","Sunscreen SPF50"]),
-mk("Tech",["Phone + charger","Universal adapter (Japan A, Australia I)","Power bank (in carry-on)","Headphones","Kindle / tablet"]),
-mk("Toiletries",["Toothbrush + toothpaste","Lip balm with SPF","Rich moisturiser for the cold","Medications + prescriptions","Liquids bag (100 ml bottles)"]),
-mk("Carry-on",["Passport & phone","Change of clothes","Eye mask + earplugs","Compression socks","Refillable water bottle","Snacks","Pen for arrival cards"])]}
-var CC={"Documents & money":C.purple,"Ski & cold-weather layers":C.snow,"Warm-weather Sydney clothes":C.orange,"Tech":C.teal,"Toiletries":C.pink,"Carry-on":C.red};
-var CI={"Documents & money":"🛂","Ski & cold-weather layers":"⛷️","Warm-weather Sydney clothes":"☀️","Tech":"🔌","Toiletries":"🧴","Carry-on":"🎒"};
-var cats;try{cats=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!Array.isArray(cats))cats=starter();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(cats))}catch(e){}}
-function render(){var box=document.getElementById("cats");box.innerHTML="";var all=0,done=0;
-cats.forEach(function(c,ci){var col=CC[c.name]||C.blue,n=c.items.filter(function(i){return i.done}).length;all+=c.items.length;done+=n;
-var card=el("div","cat");card.style.setProperty("--c",col);
-var h=el("div","ch");h.appendChild(el("b",null,(CI[c.name]||"🧳")+" "+c.name));h.appendChild(el("span",null,n+"/"+c.items.length));card.appendChild(h);
-var it=el("div","items");
-c.items.forEach(function(x){var r=el("div","it"+(x.done?" done":"")),cb=el("input");cb.type="checkbox";cb.checked=x.done;cb.id="i"+ci+"_"+x.id.replace(/\W/g,"");
-cb.onchange=function(){x.done=cb.checked;save();render()};var lb=el("label",null,x.text);lb.htmlFor=cb.id;
-var rm=el("button",null,"×");rm.setAttribute("aria-label","Delete");rm.onclick=function(){c.items=c.items.filter(function(y){return y!==x});save();render()};
-r.appendChild(cb);r.appendChild(lb);r.appendChild(rm);it.appendChild(r)});
-var ad=el("div","add"),inp=el("input");inp.placeholder="Add an item";var bt=el("button",null,"Add");
-function add(){var t=inp.value.trim();if(!t)return;c.items.push({id:c.name+Date.now(),text:t,done:false});save();render()}
-bt.onclick=add;inp.onkeydown=function(e){if(e.key==="Enter")add()};ad.appendChild(inp);ad.appendChild(bt);it.appendChild(ad);card.appendChild(it);box.appendChild(card)});
-var pct=all?Math.round(done/all*100):0;document.getElementById("pn").textContent=done+" of "+all+" packed";document.getElementById("pp").textContent=pct+"%";document.getElementById("pb").style.width=pct+"%"}
-document.getElementById("reset").onclick=function(){if(confirm("Reset the packing list?")){cats=starter();save();render()}};
-render();
-
-// Snow: depths above are official Grand Hirafu figures. Open-Meteo is used only for temperature and the 7-day snowfall forecast.
 (function(){
-var U='https://api.open-meteo.com/v1/forecast?latitude=42.86&longitude=140.70&current=temperature_2m&daily=snowfall_sum&timezone=Asia%2FTokyo&forecast_days=7&elevation=';
+var U='https://api.open-meteo.com/v1/forecast?latitude=42.86&longitude=140.70&current=temperature_2m,snow_depth&daily=snowfall_sum&timezone=Asia%2FTokyo&forecast_days=7&elevation=';
 function g(e){return fetch(U+e).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function f(v){v=v||0;return v>0&&v<9.95?v.toFixed(1):String(Math.round(v))}
 function t7(a){return a.reduce(function(x,y){return x+(y||0)},0)}
-function chip(e,t){e.textContent=(t<0?'\u2212'+Math.abs(t).toFixed(1):t.toFixed(1))+'\u00b0C now';e.className='chip'+(t<0?' cold':'')}
+function chip(el,t){el.textContent=(t<0?'\u2212'+Math.abs(t).toFixed(1):t.toFixed(1))+'\u00b0C';el.className='chip'+(t<0?' cold':'')}
 Promise.all([g(1150),g(280)]).then(function(r){var s=r[0],b=r[1];
+document.getElementById('sd').innerHTML=Math.round(s.current.snow_depth*100)+'<small> cm</small>';
+document.getElementById('bd').innerHTML=Math.round(b.current.snow_depth*100)+'<small> cm</small>';
 chip(document.getElementById('st'),s.current.temperature_2m);chip(document.getElementById('bt'),b.current.temperature_2m);
-var h=document.getElementById('fc'),D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-s.daily.time.forEach(function(d,i){var dt=new Date(d+'T12:00:00'),top=s.daily.snowfall_sum[i]||0,base=b.daily.snowfall_sum[i]||0;
-var c=el('div',top>0?'on':'');c.appendChild(el('div','dy',(i==0?'Today':D[dt.getDay()])+' '+dt.getDate()));c.appendChild(el('div','s',top>0?f(top):'–'));c.appendChild(el('div','bs','base '+(base>0?f(base):'–')));h.appendChild(c)});
-var ts=t7(s.daily.snowfall_sum),tb=t7(b.daily.snowfall_sum);
-document.getElementById('cap').textContent='Big numbers are the summit, small ones the base. Model snowfall estimates from open-meteo.com (Niseko dates, from today). '+(ts>0||tb>0?'Snow due this week: '+f(ts)+' cm at the summit, '+f(tb)+' cm at the base. ':'No snow forecast in the next 7 days. ')+'Last updated '+new Date().toLocaleString('en-GB',{timeZone:'Europe/London',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' London time.';
-}).catch(function(){document.getElementById('cap').textContent='Snow forecast is unavailable right now. Please try again later.';document.getElementById('fc').style.display='none'});
+var h='',D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+s.daily.time.forEach(function(d,i){var dt=new Date(d+'T12:00:00');var w=(i==0?'Today':D[dt.getDay()])+' '+dt.getDate();
+h+='<div><div class="dy">'+w+'</div><div class="s">'+f(s.daily.snowfall_sum[i])+'</div><div class="bs">'+f(b.daily.snowfall_sum[i])+'</div></div>'});
+document.getElementById('fc').innerHTML=h;
+var ts=t7(s.daily.snowfall_sum),tb=t7(b.daily.snowfall_sum),dep=Math.round(s.current.snow_depth*100);
+document.getElementById('wk').textContent=(ts>0||tb>0?'\u2744\ufe0f Snow due this week: '+f(ts)+' cm at the summit, '+f(tb)+' cm at the base':'No snow forecast in the next 7 days')+(dep<1?' \u00b7 no snow lying on the ground yet':'');
+document.getElementById('cap').textContent='Next 7 days of snowfall in cm (Niseko dates, from today): big number = summit, small = base. Model estimates from Open-Meteo, not official resort reports. Last updated '+new Date().toLocaleString('en-GB',{timeZone:'Europe/London',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' London time.';
+}).catch(function(){document.getElementById('cap').textContent='Snow data is unavailable right now. Please try again later.';document.getElementById('fc').style.display='none'});
 })();
 </script></body></html>
