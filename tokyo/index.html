@@ -87,7 +87,7 @@ footer{text-align:center;font-size:13px;color:#777;padding:8px 16px 36px;max-wid
     <div class="b" style="background:var(--blue)"><span id="mm">00</span><small>minutes</small></div>
     <div class="b" style="background:var(--teal)"><span id="ss">00</span><small>seconds</small></div>
   </div>
-  <p class="note" id="cdnote">Until check-in opens, Thursday 4 February, 15:00 Tokyo time. Tom arrives that evening; flight details to come. All times on this page are Tokyo time.</p>
+  <p class="note" id="cdnote">Until check-in opens, Thursday 4 February, 15:00 Tokyo time. Tom lands at Haneda at 15:50 on JAL 512. All times on this page are Tokyo time.</p>
 
   <h2 class="bar" style="--h:var(--orange)">Key actions</h2>
   <div class="actions">
@@ -98,8 +98,8 @@ footer{text-align:center;font-size:13px;color:#777;padding:8px 16px 36px;max-wid
     </div>
     <div class="action" style="background:var(--purple)">
       <div class="em">✈️</div>
-      <h3>Tom’s flight details to come</h3>
-      <p>He arrives in Tokyo on the evening of Thursday 4 February. We’ll add the flight once you have it.</p>
+      <h3>Tom’s flight is booked</h3>
+      <p>JAL 512, New Chitose 14:05 to Haneda 15:50 on Thursday 4 February.</p>
     </div>
     <div class="action" style="background:var(--pink)">
       <div class="em">🔥</div>
@@ -175,7 +175,7 @@ function items(list, colour){
 var DAYS = [
   {dow:"Thu",num:"4",heading:"Tom arrives",blurb:"Thursday, 4 February",emoji:"🛬",colour:"var(--purple)",people:["Tom"],items:[
     {when:"15:00",what:"Tom can check in at our hotel in Shiodome",detail:"His own room, until 11:00 on Saturday.",chips:[{label:"Check-in from 15:00",colour:"var(--purple)"}]},
-    {when:"Evening",what:"Tom arrives in Tokyo",detail:"Flight details to come.",chips:[{label:"Flight details to come",colour:"var(--sun)",solid:true}]}
+    {when:"15:50",what:"Tom lands at Tokyo Haneda on JAL 512",detail:"Leaves New Chitose at 14:05, then on to the hotel.",chips:[{label:"Depart New Chitose 14:05",colour:"var(--purple)"},{label:"Arrive Haneda 15:50",colour:"var(--purple)"}]}
   ]},
   {dow:"Fri",num:"5",heading:"Tom’s day",blurb:"Friday, 5 February",emoji:"🗺️",colour:"var(--blue)",people:["Tom"],items:[
     {when:"Day",what:"To be planned",detail:"Tom’s first full day in Tokyo. We’ll add plans here as you go.",chips:[{label:"To be planned",colour:"var(--blue)"}]}
