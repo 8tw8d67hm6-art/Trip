@@ -99,10 +99,10 @@ body{margin:0;background:#fcfcfc}
 
 <div class="h2" style="--c:#3B8FD9"><i></i><span>Niseko snow watch</span></div>
 <div class="sgrid">
-<div class="sbox" style="--c:#1E7FD8"><div class="a">🏔️</div><div class="b">Summit · 1,150 m</div><div class="c">90 cm</div><div class="d">snow depth</div><div class="e" id="st">–°C now</div></div>
-<div class="sbox" style="--c:#0F9F8F"><div class="a">🏠</div><div class="b">Base · 280 m</div><div class="c">20 cm</div><div class="d">snow depth</div><div class="e" id="bt">–°C now</div></div>
+<div class="sbox" style="--c:#1E7FD8"><div class="a">🏔️</div><div class="b">Summit · 1,150 m</div><div class="c" id="sd">190 cm</div><div class="d">snow depth</div><div class="e" id="st">–°C now</div></div>
+<div class="sbox" style="--c:#0F9F8F"><div class="a">🏠</div><div class="b">Base · 280 m</div><div class="c" id="bd">65 cm</div><div class="d">snow depth</div><div class="e" id="bt">–°C now</div></div>
 </div>
-<div class="sec13">Official depths from <a href="https://en.grand-hirafu.jp/snow/status/">Niseko Tokyu Grand Hirafu</a>, reported 07:41 Sat 28 Nov 2026, Japan time (22:41 Fri 27 Nov, London time). 24-hour snowfall 0 cm, wet snow. Temperatures are model estimates from open-meteo.com.</div>
+<div class="sec13" id="snowsrc">Official depths from Niseko Tokyu Grand Hirafu, reported 07:33 Sun 20 Dec 2026, Japan time (22:33 Sat 19 Dec, London time). 24-hour snowfall 20 cm, powder snow. Temperatures are model estimates from open-meteo.com.</div>
 <div class="card" style="margin-top:10px">
 <div class="fh">❄️ New snow forecast, next 7 days (cm)</div>
 <div class="fcs" id="fc"></div>
@@ -219,5 +219,15 @@ var c=el('div','fcell'+(top>0?' on':''));c.appendChild(el('div','x',(i==0?'Today
 var n=s.daily.time.length;
 $('fcap').textContent='Big numbers are the summit, small ones the base. Model snowfall estimates from open-meteo.com, for '+lab(s.daily.time[0])+' to '+lab(s.daily.time[n-1])+' (Japan time). Snow due this week: '+t7(s.daily.snowfall_sum).toFixed(1)+' cm at the summit, '+t7(b.daily.snowfall_sum).toFixed(1)+' cm at the base. Last updated '+stamp()+', London time.';
 }).catch(function(){$('fcap').textContent='Snow forecast is unavailable right now. Please try again later.'});
+})();
+
+// Official depths from snow.json when available; keep the HTML text if the fetch fails.
+(function(){
+fetch('./snow.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(s){
+if(s.summit_cm!=null&&$('sd'))$('sd').textContent=s.summit_cm+' cm';
+if(s.base_cm!=null&&$('bd'))$('bd').textContent=s.base_cm+' cm';
+if($('snowsrc')&&s.reported_jst&&s.reported_london&&s.snowfall_24h_cm!=null&&s.snow_quality)
+$('snowsrc').textContent='Official depths from Niseko Tokyu Grand Hirafu, reported '+s.reported_jst+', Japan time ('+s.reported_london+', London time). 24-hour snowfall '+s.snowfall_24h_cm+' cm, '+s.snow_quality+'. Temperatures are model estimates from open-meteo.com.';
+}).catch(function(){});
 })();
 </script></body></html>
