@@ -1,8 +1,8 @@
 {
-  "summit_cm": 190,
+  "summit_cm": 205,
   "base_cm": 80,
-  "snowfall_24h_cm": 10,
+  "snowfall_24h_cm": 15,
   "snow_quality": "powder snow",
-  "reported_jst": "07:33 Mon 21 Dec 2026",
-  "reported_london": "22:33 Sun 20 Dec"
+  "reported_jst": "07:26 Tue 22 Dec 2026",
+  "reported_london": "22:26 Mon 21 Dec"
 }
