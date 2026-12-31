@@ -171,9 +171,9 @@ var KEY="sarah-trip-packing-public-v1";
 function mk(n,a){return{name:n,items:a.map(function(t,i){return{id:n+i,text:t,done:false}})}}
 function starter(){return[
 mk("Documents & money",["Passport (6+ months validity)","Australian ETA approved","Flight & hotel confirmations (printed + phone)","Travel insurance details","Amex + backup card","Some yen and Australian dollars","Driving licence","Priority Pass card"]),
-mk("Ski & cold-weather layers",["Ski jacket","Ski pants","Merino base layers (top + bottom)","Mid-layer fleece","Ski socks x3","Gloves + liner gloves","Neck gaiter","Beanie","Goggles","Warm boots with grip","Hand warmers"]),
+mk("Ski & cold-weather layers",["Ski jacket","Ski pants","Merino base layers (top + bottom)","Mid-layer fleece","Ski socks x3","Gloves + liner gloves","Neck gaiter","Beanie","Goggles","Warm boots with grip","Hand warmers","Elliot's ski boots","Elliot's goggles","Tom's walking snow boots"]),
 mk("Warm-weather Sydney clothes",["Swimsuit","Sunglasses","Sun hat","Sandals","Light dresses / shorts","Light cardigan for evenings","Sunscreen SPF50"]),
-mk("Tech",["Phone + charger","Universal adapter (Japan A, Australia I)","Power bank (in carry-on)","Headphones","Kindle / tablet"]),
+mk("Tech",["Phone + charger","Universal adapter (Japan A, Australia I)","Power bank (in carry-on)","Headphones","Kindle / tablet","360 camera","360 camera bits: charger, spare batteries, memory cards, selfie stick, lens cap"]),
 mk("Toiletries",["Toothbrush + toothpaste","Lip balm with SPF","Rich moisturiser for the cold","Medications + prescriptions","Liquids bag (100 ml bottles)"]),
 mk("Carry-on",["Passport & phone","Change of clothes","Eye mask + earplugs","Compression socks","Refillable water bottle","Snacks","Pen for arrival cards"])]}
 var CC={"Documents & money":C.purple,"Ski & cold-weather layers":C.snow,"Warm-weather Sydney clothes":C.orange,"Tech":C.teal,"Toiletries":C.pink,"Carry-on":C.red};
@@ -183,6 +183,18 @@ var cats;try{cats=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(cats))cats=starter();
 var drafts={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(cats))}catch(e){}}
+var ADDS=[["Ski & cold-weather layers","Elliot's ski boots"],["Ski & cold-weather layers","Elliot's goggles"],["Ski & cold-weather layers","Tom's walking snow boots"],["Tech","360 camera"],["Tech","360 camera bits: charger, spare batteries, memory cards, selfie stick, lens cap"]];
+var ADDS_KEY="sarah-trip-packing-public-adds-v1";
+var merged=[];try{merged=JSON.parse(localStorage.getItem(ADDS_KEY))||[]}catch(e){merged=[]}
+if(!Array.isArray(merged))merged=[];
+ADDS.forEach(function(pair,i){var name=pair[0],text=pair[1];if(merged.indexOf(text)>=0)return;
+var cat=null;cats.forEach(function(c){if(c.name===name)cat=c});
+if(!cat){cat={name:name,items:[]};cats.push(cat)}
+if(!Array.isArray(cat.items))cat.items=[];
+if(!cat.items.some(function(x){return x.text===text}))cat.items.push({id:name+Date.now()+i,text:text,done:false});
+merged.push(text)});
+try{localStorage.setItem(ADDS_KEY,JSON.stringify(merged))}catch(e){}
+save();
 function render(focusCat){var box=$("cats");box.innerHTML="";var all=0,done=0,focusEl=null;
 cats.forEach(function(c,ci){var col=CC[c.name]||FB[ci%FB.length],n=c.items.filter(function(i){return i.done}).length;all+=c.items.length;done+=n;
 var card=el("div","cat");card.style.setProperty("--c",col);
